@@ -1,0 +1,20 @@
+{
+  "name": "gym-management-system",
+  "version": "1.0.0",
+  "description": "Complete Gym Management System - Full Stack Application",
+  "private": true,
+  "scripts": {
+    "install-all": "npm install && cd client && npm install && cd ../server && npm install && cd ../admin && npm install && cd ../mobile && npm install",
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm start",
+    "dev:admin": "cd admin && npm start",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build",
+    "build:admin": "cd admin && npm run build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:build": "docker-compose build"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

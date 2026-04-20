@@ -1,0 +1,33 @@
+import React, { useState } from 'react';
+import './Styles.css';
+
+const GymList = () => {
+  const [gyms, setGyms] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  return (
+    <div className="gym-list-container">
+      <h1>Available Gyms</h1>
+      {loading ? (
+        <p>Loading gyms...</p>
+      ) : (
+        <div className="gyms-grid">
+          {gyms.length > 0 ? (
+            gyms.map((gym) => (
+              <div key={gym._id} className="gym-card">
+                <h3>{gym.name}</h3>
+                <p>{gym.description}</p>
+                <p>{gym.city}, {gym.state}</p>
+                <button>View Details</button>
+              </div>
+            ))
+          ) : (
+            <p>No gyms available</p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default GymList;

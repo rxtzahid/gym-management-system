@@ -1,0 +1,31 @@
+export const routes = {
+  home: '/',
+  login: '/login',
+  register: '/register',
+  dashboard: '/dashboard',
+  profile: '/profile',
+  gyms: '/gyms',
+  memberships: '/memberships',
+  payments: '/payments',
+  attendance: '/attendance',
+  admin: '/admin',
+  admin_dashboard: '/admin/dashboard',
+  admin_users: '/admin/users',
+  admin_gyms: '/admin/gyms',
+  admin_payments: '/admin/payments',
+  admin_reports: '/admin/reports',
+};
+
+export const API_ENDPOINTS = {
+  AUTH_LOGIN: '/auth/login',
+  AUTH_REGISTER: '/auth/register',
+  AUTH_REFRESH: '/auth/refresh-token',
+  GYMS_LIST: '/gyms',
+  GYMS_CREATE: '/gyms',
+  MEMBERSHIPS_LIST: '/memberships',
+  PAYMENTS_LIST: '/payments',
+  PAYMENTS_INITIATE: '/payments/initiate',
+  USERS_PROFILE: '/users/profile',
+  ATTENDANCE_CHECKIN: '/attendance/check-in',
+  ATTENDANCE_CHECKOUT: '/attendance/check-out',
+};

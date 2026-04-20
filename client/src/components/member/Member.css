@@ -1,0 +1,44 @@
+import React, { useState } from 'react';
+import './Styles.css';
+
+const MemberDashboard = () => {
+  const [memberships, setMemberships] = useState([]);
+  const [attendance, setAttendance] = useState([]);
+
+  return (
+    <div className="member-dashboard">
+      <h1>Member Dashboard</h1>
+      <div className="dashboard-grid">
+        <div className="card">
+          <h2>My Memberships</h2>
+          {memberships.length > 0 ? (
+            <ul>
+              {memberships.map((m) => (
+                <li key={m._id}>
+                  <span>{m.gym}</span>
+                  <span className={`status ${m.status}`}>{m.status}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>No active memberships</p>
+          )}
+        </div>
+        <div className="card">
+          <h2>Recent Attendance</h2>
+          {attendance.length > 0 ? (
+            <ul>
+              {attendance.slice(0, 5).map((a) => (
+                <li key={a._id}>{new Date(a.checkInTime).toLocaleDateString()}</li>
+              ))}
+            </ul>
+          ) : (
+            <p>No attendance records</p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default MemberDashboard;

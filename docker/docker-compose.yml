@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: gym_mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - gym_network
+
+  server:
+    build:
+      context: ./server
+      dockerfile: ../docker/Dockerfile.server
+    container_name: gym_server
+    ports:
+      - "5000:5000"
+    environment:
+      MONGODB_URI: mongodb://admin:password@mongodb:27017/gym-management
+      JWT_SECRET: your_jwt_secret_here
+      NODE_ENV: development
+    depends_on:
+      - mongodb
+    networks:
+      - gym_network
+
+  client:
+    build:
+      context: ./client
+      dockerfile: ../docker/Dockerfile.client
+    container_name: gym_client
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_BASE_URL: http://localhost:5000/api
+    depends_on:
+      - server
+    networks:
+      - gym_network
+
+  admin:
+    build:
+      context: ./admin
+      dockerfile: ../docker/Dockerfile.client
+    container_name: gym_admin
+    ports:
+      - "3001:3000"
+    environment:
+      REACT_APP_API_BASE_URL: http://localhost:5000/api
+    depends_on:
+      - server
+    networks:
+      - gym_network
+
+volumes:
+  mongo_data:
+
+networks:
+  gym_network:
+    driver: bridge

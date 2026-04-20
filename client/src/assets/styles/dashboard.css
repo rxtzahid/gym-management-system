@@ -1,0 +1,113 @@
+.gym-list-container,
+.member-dashboard,
+.admin-dashboard {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.gyms-grid,
+.dashboard-grid,
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.gym-card,
+.card,
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gym-card:hover,
+.card:hover,
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.gym-card h3,
+.card h2,
+.stat-card h3 {
+  color: #667eea;
+  margin-bottom: 10px;
+}
+
+.gym-card p {
+  color: #666;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.gym-card button {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background 0.3s;
+}
+
+.gym-card button:hover {
+  background: #764ba2;
+}
+
+.status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.status.active {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.expired {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status.suspended {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.card ul,
+.card li {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+}
+
+.card li {
+  padding: 10px;
+  background: #f9f9f9;
+  margin: 5px 0;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-card p {
+  font-size: 32px;
+  font-weight: bold;
+  color: #667eea;
+  margin: 10px 0;
+}
